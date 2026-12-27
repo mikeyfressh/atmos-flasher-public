@@ -1,0 +1,9 @@
+{
+  "name": "ATMOS Bluetooth flasher",
+  "short_name": "ATMOS flash",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071628",
+  "theme_color": "#0b1f3a",
+  "icons": []
+}

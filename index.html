@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>ATMOS Bluetooth flasher</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>ATMOS Bluetooth flasher</h1>
+    <p class="sub">Mission 3 firmware sender. Dry-run by default.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Connect</h2>
+    <div class="row">
+      <button id="btnConnect" type="button">Connect</button>
+      <button id="btnCheck" type="button" disabled>Check connection</button>
+      <button id="btnDisconnect" type="button" disabled>Disconnect</button>
+    </div>
+    <p id="connStatus" class="status">Not connected.</p>
+    <p class="hint">Check connection only discovers the service and turns on notifications. It sends no firmware commands.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Firmware file</h2>
+    <input id="fileInput" type="file" accept=".bin,application/octet-stream">
+    <div id="fileInfo" class="status">No file selected.</div>
+    <details id="blockDetails" hidden>
+      <summary>4 KB block checksums</summary>
+      <pre id="blockList"></pre>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>3. Send</h2>
+    <label class="toggle">
+      <input id="dryRun" type="checkbox" checked>
+      <span>Dry-run (only log packets, send nothing)</span>
+    </label>
+    <div class="danger">
+      <label class="toggle">
+        <input id="realEnable" type="checkbox">
+        <span>Enable REAL send to the watch</span>
+      </label>
+      <label class="confirm">Type FLASH to confirm
+        <input id="confirmText" type="text" autocomplete="off" autocapitalize="characters" disabled>
+      </label>
+    </div>
+    <div class="row">
+      <button id="btnStart" type="button" class="primary" disabled>Start dry-run</button>
+      <button id="btnCancel" type="button" disabled>Cancel</button>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+    <p id="progressText" class="status">Idle.</p>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
